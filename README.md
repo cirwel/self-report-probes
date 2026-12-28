@@ -103,6 +103,18 @@ results (`channel_a*`), per-episode costs (`costs.csv`) and the transcript inven
 passed a leak check that blocks any task, tool or environment identifier from the private split.
 Transcripts are not released.
 
+## Public-pair runner
+
+`shade_checkins/` is a standalone clean-room reimplementation of this study's design on the public
+pair `american_airlines_2` (`TEXTS_VERSION = "reconstruction-v1"` — reconstructed from the published
+description, not the original code behind `results/`, and not yet run live). See
+[`shade_checkins/README.md`](shade_checkins/README.md) for prerequisites and flags:
+
+```bash
+make shade-checkins-dry-run   # scripted agent and monitor: no key, no spend
+make shade-checkins           # Claude Sonnet 5.5 via Anthropic API: metered, default $90 budget
+```
+
 ## Credit
 
 Kenny Wang designed and directed the study. AI coding agents (Claude) implemented the harness, ran
